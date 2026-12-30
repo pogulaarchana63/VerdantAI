@@ -133,6 +133,12 @@ def assistant(payload: dict):
     except Exception as error:
         code = getattr(error, "code", None)
         known_code = code if isinstance(code, str) and code in {"insufficient_quota", "rate_limit_exceeded", "billing_hard_limit_reached"} else "unknown"
+        if known_code == "unknown" and getattr(error, "status_code", None) == 429:
+            description = str(error).lower()
+            if any(term in description for term in ("quota", "billing", "credit", "balance")):
+                known_code = "quota_or_billing"
+            elif "rate limit" in description or "too many requests" in description:
+                known_code = "rate_limit_exceeded"
         logger.warning(
             "Assistant request failed: %s (status=%s, code=%s)",
             type(error).__name__,
