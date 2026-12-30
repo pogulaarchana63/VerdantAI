@@ -131,11 +131,19 @@ def assistant(payload: dict):
         return {"answer": response.choices[0].message.content}
 
     except Exception as error:
+        code = getattr(error, "code", None)
+        known_code = code if isinstance(code, str) and code in {"insufficient_quota", "rate_limit_exceeded", "billing_hard_limit_reached"} else "unknown"
         logger.warning(
-            "Assistant request failed: %s (status=%s)",
+            "Assistant request failed: %s (status=%s, code=%s)",
             type(error).__name__,
             getattr(error, "status_code", "unavailable"),
+            known_code,
         )
+        if getattr(error, "status_code", None) == 429:
+            raise HTTPException(
+                status_code=503,
+                detail="The AI provider has reached a usage limit. Please try again later.",
+            ) from error
         raise HTTPException(
             status_code=503,
             detail="The AI assistant is unavailable. Please try again later.",
