@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VerdantAI | Plant Health</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">🌱 VerdantAI</a>
+    <nav>
+      <a href="#scanner">Plant Scanner</a>
+      <a href="#assistant">AI Assistant</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">SMART AGRICULTURE</p>
+      <h1>Plant health insights</h1>
+      <p>Upload a plant photo to explore possible disease matches.</p>
+    </section>
+
+    <section class="card" id="scanner">
+      <h2>Plant Disease Scanner</h2>
+      <form id="scan-form">
+        <label for="image">Choose a plant image</label>
+        <input id="image" type="file"
+          accept="image/jpeg,image/png,image/webp" required>
+        <img id="preview" alt="Plant image preview" hidden>
+        <button type="submit">Analyze Plant</button>
+      </form>
+      <p id="scan-status" aria-live="polite"></p>
+      <div id="results"></div>
+    </section>
+
+    <section class="card" id="assistant">
+      <h2>VerdantAI Assistant</h2>
+      <form id="chat-form">
+        <label for="language">Language</label>
+        <select id="language">
+          <option value="en">English</option>
+          <option value="te">తెలుగు</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+        <label for="question">Ask about your plant</label>
+        <textarea id="question" maxlength="3000" required
+          placeholder="Why are my tomato leaves yellow?"></textarea>
+        <button type="submit">Ask VerdantAI</button>
+      </form>
+      <p id="answer" aria-live="polite"></p>
+    </section>
+
+    <footer>
+      Predictions are possible matches. Consult an agricultural
+      specialist for confirmation.
+    </footer>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

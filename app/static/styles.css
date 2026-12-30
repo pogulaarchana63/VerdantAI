@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #193b2b;
+  background: #f1f7ef;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px 6%;
+  background: white;
+  border-bottom: 1px solid #d8e5d8;
+}
+
+.brand {
+  color: #176b43;
+  font-size: 25px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: #245b3d;
+  text-decoration: none;
+}
+
+main {
+  width: min(850px, 92%);
+  margin: 40px auto;
+}
+
+.hero {
+  background: #174b32;
+  color: white;
+  padding: 36px;
+  border-radius: 20px;
+}
+
+.eyebrow {
+  color: #b8e6b8;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 52px);
+  margin: 12px 0;
+}
+
+.card {
+  background: white;
+  border: 1px solid #dce9dc;
+  border-radius: 18px;
+  padding: 26px;
+  margin: 22px 0;
+  box-shadow: 0 6px 22px #183c2210;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 14px 0 8px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bdcfbf;
+  border-radius: 9px;
+  font: inherit;
+  background: #fff;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+button {
+  margin-top: 16px;
+  background: #176b43;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 20px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #104e31;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+#preview {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+
+.result {
+  background: #edf6ed;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 10px;
+}
+
+#answer {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+footer {
+  color: #526959;
+  font-size: 14px;
+  line-height: 1.5;
+  padding-bottom: 24px;
+}
