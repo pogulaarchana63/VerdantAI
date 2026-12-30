@@ -24,6 +24,15 @@
 
     <section class="card" id="scanner">
       <h2>Plant Disease Scanner</h2>
+      <div class="camera-controls">
+        <button type="button" id="camera-start">Open camera</button>
+        <button type="button" id="camera-device">Take photo on device</button>
+        <input id="camera-file" type="file" accept="image/*" capture="environment" hidden>
+        <button type="button" id="camera-stop" hidden>Close camera</button>
+        <video id="camera-view" autoplay playsinline muted hidden></video>
+        <button type="button" id="camera-capture" hidden>Take photo</button>
+        <p id="camera-status" aria-live="polite"></p>
+      </div>
       <form id="scan-form">
         <label for="image">Choose a plant image</label>
         <input id="image" type="file"

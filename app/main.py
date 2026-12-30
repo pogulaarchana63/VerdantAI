@@ -1,6 +1,7 @@
 from pathlib import Path
 import io
 import json
+import logging
 
 import numpy as np
 import tensorflow as tf
@@ -8,6 +9,8 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 from openai import OpenAI
+
+logger = logging.getLogger(__name__)
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -127,7 +130,12 @@ def assistant(payload: dict):
 
         return {"answer": response.choices[0].message.content}
 
-    except Exception:
+    except Exception as error:
+        logger.warning(
+            "Assistant request failed: %s (status=%s)",
+            type(error).__name__,
+            getattr(error, "status_code", "unavailable"),
+        )
         raise HTTPException(
             status_code=503,
             detail="The AI assistant is unavailable. Please try again later.",
