@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indian Crop Library | VerdantAI</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <link rel="stylesheet" href="/static/cultivation.css">
+  <script src="/static/cultivation.js" defer></script>
+</head>
+<body>
+  <header class="dash-header">
+    <a class="dash-brand" href="/">🌱 VerdantAI</a>
+    <nav aria-label="Main navigation">
+      <a href="/static/dashboard.html">Farmer dashboard</a>
+      <a aria-current="page" href="/static/indian-cultivation.html">Indian crop library</a>
+      <a href="/#scanner">Plant scanner</a>
+      <a href="/#assistant">AI assistant</a>
+    </nav>
+  </header>
+  <main class="dash-main">
+    <section class="dash-hero">
+      <p class="kicker">INDIAN CULTIVATION DATA</p>
+      <h1>Explore crop records</h1>
+      <p>Find historical cultivation summaries by state, crop, season and year. Compare soil and weather measurements from the supplied dataset.</p>
+      <a class="action" href="/static/dashboard.html">Farmer dashboard</a>
+    </section>
+    <section class="browse" aria-labelledby="filter-title">
+      <h2 id="filter-title">Find cultivation records</h2>
+      <div class="tool-card filters crop-filters">
+        <div><label for="state-filter">State</label><select id="state-filter"><option value="">All states</option></select></div>
+        <div><label for="crop-filter">Crop</label><select id="crop-filter"><option value="">All crops</option></select></div>
+        <div><label for="season-filter">Season</label><select id="season-filter"><option value="">All seasons</option></select></div>
+        <div><label for="year-filter">Year</label><select id="year-filter"><option value="">All years</option></select></div>
+        <button id="reset-filters" type="button">Reset filters</button>
+      </div>
+      <p id="data-status" role="status">Loading cultivation data…</p>
+      <div id="summary" class="disease-grid"></div>
+      <h2>Regional summaries</h2>
+      <div id="regional-grid" class="disease-grid"></div>
+      <div class="pagination">
+        <button id="previous" type="button" disabled>Previous</button>
+        <span id="page-info"></span>
+        <button id="next" type="button" disabled>Next</button>
+      </div>
+    </section>
+    <p class="note">Source: supplied <span id="source-name">Indian agriculture dataset</span>. Summaries are historical records, and their provenance has not been independently verified. They do not establish current field conditions or prescribe fertilizer or irrigation amounts. The crop library does not expand the CNN’s image classes.</p>
+  </main>
+</body>
+</html>
