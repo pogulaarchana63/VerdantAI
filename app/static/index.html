@@ -64,7 +64,10 @@
         <label for="question">Ask about your plant</label>
         <textarea id="question" maxlength="3000" required
           placeholder="Why are my tomato leaves yellow?"></textarea>
+        <label for="voice-language">Voice input language</label>
+        <select id="voice-language"><option value="">Same as answer language</option></select>
         <div class="voice-controls">
+          <button type="button" id="enable-mic">Enable microphone</button>
           <button type="button" id="voice-input">🎤 Speak question</button>
           <label class="check-label"><input type="checkbox" id="auto-read"> Read answers aloud automatically</label>
         </div>
@@ -79,7 +82,7 @@
       <p class="voice-note">Voice availability depends on your browser and installed voices. Speech recognition may send audio to your browser provider. You can always type your question.</p>
       <details class="voice-note">
         <summary>Advanced voice language</summary>
-        <label for="voice-locale">Optional language code for custom languages</label>
+        <label for="voice-locale">Optional voice language code for custom languages</label>
         <input id="voice-locale" type="text" maxlength="35" placeholder="e.g. sw-KE">
       </details>
     </section>

@@ -78,16 +78,17 @@
     let node;
     while ((node = walker.nextNode())) translateNode(node);
   }
-  function syncAssistant() {
+  function syncAssistant(name = active) {
     const assistant = document.querySelector('#language');
     if (!assistant) return;
     const codes = { English: 'en', Hindi: 'hi', Telugu: 'te' };
-    const value = codes[active] || active;
-    if (![...assistant.options].some(option => option.value === value)) assistant.add(new Option(active, value));
+    const value = codes[name] || name;
+    if (![...assistant.options].some(option => option.value === value)) assistant.add(new Option(name, value));
     assistant.value = value;
+    try { localStorage.setItem('verdant-assistant-language', name); } catch {}
   }
   function readPreference() { try { return localStorage.getItem(storageKey); } catch { return null; } }
-  async function changeLanguage(name) {
+  async function changeLanguage(name, updateAssistant = true) {
     select.disabled = true;
     status.textContent = 'Loading language…';
     try {
@@ -112,7 +113,7 @@
       document.documentElement.lang = ({ English: 'en', Hindi: 'hi', Telugu: 'te', Tamil: 'ta', Kannada: 'kn', Marathi: 'mr', Bengali: 'bn', Gujarati: 'gu', Malayalam: 'ml', Punjabi: 'pa', Odia: 'or', Assamese: 'as', Urdu: 'ur', Spanish: 'es', French: 'fr', Arabic: 'ar', Portuguese: 'pt' })[name] || '';
       document.documentElement.dir = ['Urdu', 'Arabic'].includes(name) ? 'rtl' : 'ltr';
       walk(document);
-      syncAssistant();
+      if (updateAssistant) syncAssistant();
       try { localStorage.setItem(storageKey, name); } catch {}
       status.textContent = name === 'English' ? '' : 'Some results and user content may remain in English.';
       if ([...select.options].some(option => option.value === name)) select.value = name;
@@ -146,13 +147,22 @@
       if (![...select.options].some(option => option.value === saved)) {
         select.add(new Option(saved, saved), select.options.length - 1);
       }
-      changeLanguage(saved);
+      changeLanguage(saved, false);
     }
   }).catch(() => { status.textContent = 'Language options could not be loaded. Refresh the page.'; });
   const assistant = document.querySelector('#language');
+  if (assistant) {
+    const codes = { English: 'en', Hindi: 'hi', Telugu: 'te' };
+    assistant.replaceChildren();
+    for (const [name, native] of languages) {
+      assistant.add(new Option(name === native ? name : name + ' · ' + native, codes[name] || name));
+    }
+    let savedAssistant;
+    try { savedAssistant = localStorage.getItem('verdant-assistant-language'); } catch {}
+    syncAssistant(savedAssistant || readPreference() || 'English');
+  }
   if (assistant) assistant.addEventListener('change', () => {
     const name = ({ en: 'English', hi: 'Hindi', te: 'Telugu' })[assistant.value] || assistant.value;
-    if ([...select.options].some(option => option.value === name)) select.value = name;
-    changeLanguage(name);
+    try { localStorage.setItem('verdant-assistant-language', name); } catch {}
   });
 })();

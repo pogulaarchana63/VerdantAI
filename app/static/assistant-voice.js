@@ -7,6 +7,7 @@
   const stop = document.querySelector('#stop-reading');
   const auto = document.querySelector('#auto-read');
   const status = document.querySelector('#voice-status');
+  const enableMic = document.querySelector('#enable-mic');
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   const synthesis = window.speechSynthesis;
   const locales = {
@@ -18,13 +19,16 @@
   };
   let recognition, speaking = 0;
   const localeInput = document.querySelector('#voice-locale');
-  const locale = () => {
+  const voiceLanguage = document.querySelector('#voice-language');
+  for (const option of language.options) voiceLanguage.add(new Option(option.textContent, option.value));
+  const locale = (input = false) => {
     const override = localeInput.value.trim();
     if (override) {
       try { return new Intl.Locale(override).toString(); }
       catch { status.textContent = 'Invalid language code. Using the selected language.'; }
     }
-    return locales[language.value] || navigator.language || 'en-IN';
+    const selected = input && voiceLanguage.value ? voiceLanguage.value : language.value;
+    return locales[selected] || navigator.language || 'en-IN';
   };
   function cancelReading() {
     speaking++;
@@ -61,13 +65,33 @@
     read.disabled = true;
     auto.disabled = true;
   }
+  if (!navigator.mediaDevices?.getUserMedia) {
+    enableMic.disabled = true;
+    status.textContent = 'Microphone access requires a supported browser and HTTPS.';
+  }
+  enableMic.addEventListener('click', async () => {
+    if (!navigator.mediaDevices?.getUserMedia) return;
+    enableMic.disabled = true;
+    status.textContent = 'Waiting for microphone permission…';
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach(track => track.stop());
+      status.textContent = 'Microphone permission granted. Select Speak question to begin.';
+    } catch (error) {
+      status.textContent = error.name === 'NotAllowedError'
+        ? 'Microphone blocked. Open this site’s browser permissions and allow microphone access.'
+        : 'Microphone unavailable. Check your device and browser microphone settings.';
+    } finally {
+      enableMic.disabled = false;
+    }
+  });
   input.addEventListener('click', () => {
     if (!Recognition) return;
     if (recognition) { recognition.stop(); return; }
     cancelReading();
     const session = new Recognition();
     recognition = session;
-    session.lang = locale();
+    session.lang = locale(true);
     session.continuous = false;
     session.interimResults = false;
     session.onstart = () => {
@@ -112,5 +136,6 @@
   language.addEventListener('change', resetVoice);
   document.querySelector('#site-language')?.addEventListener('change', resetVoice);
   localeInput.addEventListener('change', resetVoice);
+  voiceLanguage.addEventListener('change', resetVoice);
   window.addEventListener('pagehide', resetVoice);
 })();
