@@ -1,0 +1,25 @@
+.language-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px 6%;
+  background: #e5f3e5;
+  color: #174b32;
+  border-bottom: 1px solid #b9d4bd;
+  font: 15px Arial, sans-serif;
+}
+.language-bar label { font-weight: 700; margin: 0; }
+.language-bar select, .language-bar input {
+  width: auto;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #9dbca4;
+  border-radius: 8px;
+  background: white;
+  color: #173c29;
+  font: inherit;
+}
+.language-bar button { margin: 0; padding: 8px 12px; }
+.language-bar [hidden] { display: none !important; }
+.language-bar [role="status"] { font-size: 13px; }

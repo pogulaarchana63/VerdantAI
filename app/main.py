@@ -2,6 +2,7 @@ from pathlib import Path
 import io
 import json
 import logging
+from functools import lru_cache
 
 import numpy as np
 import tensorflow as tf
@@ -29,6 +30,7 @@ llm_client = OpenAI(
 
 APP_DIR = Path(__file__).resolve().parent
 STATIC_DIR = APP_DIR / "static"
+UI_PHRASES = json.loads((STATIC_DIR / "languages.json").read_text(encoding="utf-8"))
 MODEL_DIR = APP_DIR.parent / "models"
 
 MODEL_PATH = MODEL_DIR / "plant_model.keras"
@@ -56,6 +58,46 @@ def home():
 @app.get("/api/health")
 def health():
     return {"status": "ok", "classes": len(labels)}
+
+
+def valid_language(value):
+    return isinstance(value, str) and 1 <= len(value) <= 48 and all(
+        character.isalpha() or character in " -()" for character in value
+    )
+
+
+@lru_cache(maxsize=32)
+def translate_ui(language):
+    response = llm_client.chat.completions.create(
+        model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+        messages=[
+            {"role": "system", "content": (
+                "Translate the values of the provided JSON object into the requested language. "
+                "Return a JSON object with the exact same keys and translated string values. "
+                "Preserve product names and all placeholders such as {count} exactly. "
+                "The language is a language name only."
+            )},
+            {"role": "user", "content": json.dumps(
+                {"language": language, "phrases": {key: key for key in UI_PHRASES}},
+                ensure_ascii=False
+            )},
+        ],
+        response_format={"type": "json_object"},
+    )
+    translated = json.loads(response.choices[0].message.content)
+    return {key: value for key in UI_PHRASES
+            if isinstance(value := translated.get(key), str) and 0 < len(value) <= 1000}
+
+
+@app.post("/api/ui-language")
+def ui_language(payload: dict):
+    language = payload.get("language")
+    if not valid_language(language):
+        raise HTTPException(400, "Enter a valid language name.")
+    try:
+        return {"phrases": translate_ui(language.strip())}
+    except Exception as error:
+        raise HTTPException(503, "Translation is currently unavailable. Try Hindi, Telugu or English.") from error
 
 
 @app.post("/api/scan")
@@ -104,7 +146,8 @@ def assistant(payload: dict):
         "hi": "Hindi",
     }
 
-    language = languages.get(payload.get("language", "en"), "English")
+    requested = payload.get("language", "en")
+    language = languages.get(requested, requested if valid_language(requested) else "English") if isinstance(requested, str) else "English"
 
     try:
         response = llm_client.chat.completions.create(
