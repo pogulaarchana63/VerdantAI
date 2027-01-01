@@ -21,9 +21,9 @@ $metrics = @{
 }
 $groups = @{}
 foreach ($row in $rows) {
-    $key = @($row.State, $row.Crop, $row.Crop_Season, $row.Year) -join '|'
+    $key = @($row.State, $row.Crop, $row.Crop_Season, $row.Year, $row.Soil_Type) -join '|'
     if (-not $groups.ContainsKey($key)) {
-        $groups[$key] = @{ state = $row.State; crop = $row.Crop; season = $row.Crop_Season; year = [int]$row.Year;
+        $groups[$key] = @{ state = $row.State; crop = $row.Crop; season = $row.Crop_Season; year = [int]$row.Year; soil = $row.Soil_Type;
             count = 0; sums = @{}; counts = @{}; soils = @{}; disease = @{}; risk = @{} }
     }
     $group = $groups[$key]
@@ -46,7 +46,7 @@ $result = foreach ($group in ($groups.Values | Sort-Object state,crop,season,yea
     foreach ($metric in $metrics.Keys) {
         if ($group.counts[$metric] -gt 0) { $averages[$metric] = [math]::Round($group.sums[$metric] / $group.counts[$metric], 3) }
     }
-    [ordered]@{ state = $group.state; crop = $group.crop; season = $group.season; year = $group.year;
+    [ordered]@{ state = $group.state; crop = $group.crop; season = $group.season; year = $group.year; soil = $group.soil;
         count = $group.count; averages = $averages; metricCounts = $group.counts;
         soils = $group.soils; disease = $group.disease; risk = $group.risk }
 }

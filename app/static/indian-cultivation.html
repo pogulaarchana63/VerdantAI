@@ -21,9 +21,22 @@
   <main class="dash-main">
     <section class="dash-hero">
       <p class="kicker">INDIAN CULTIVATION DATA</p>
-      <h1>Explore crop records</h1>
-      <p>Find historical cultivation summaries by state, crop, season and year. Compare soil and weather measurements from the supplied dataset.</p>
+      <h1>Indian crop advisor</h1>
+      <p>Find crops recorded in your state, season and soil type, then compare their historical growing conditions.</p>
       <a class="action" href="/static/dashboard.html">Farmer dashboard</a>
+    </section>
+    <section class="browse" aria-labelledby="advisor-title">
+      <h2 id="advisor-title">Which crop can I grow?</h2>
+      <p>Select your growing conditions to see crops found in the supplied records.</p>
+      <form id="advisor-form" class="tool-card filters crop-filters">
+        <div><label for="advisor-state">Your state</label><select id="advisor-state" required><option value="">Choose state</option></select></div>
+        <div><label for="advisor-season">Growing season</label><select id="advisor-season" required><option value="">Choose season</option></select></div>
+        <div><label for="advisor-soil">Soil type</label><select id="advisor-soil" required><option value="">Choose soil</option></select></div>
+        <button type="submit">Find matching crops</button>
+      </form>
+      <p id="advisor-status" role="status">Choose all three conditions to get suggestions.</p>
+      <div id="advisor-results" class="disease-grid"></div>
+      <p class="note">Suggestions are ranked by number of matching records, not proven yield or profitability. Confirm local suitability, water availability, planting dates and variety with your local Krishi Vigyan Kendra (KVK) or agricultural officer before planting.</p>
     </section>
     <section class="browse" aria-labelledby="filter-title">
       <h2 id="filter-title">Find cultivation records</h2>
