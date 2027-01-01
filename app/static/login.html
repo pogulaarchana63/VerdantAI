@@ -3,26 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VerdantAI Farmer Login</title>
-  <link rel="stylesheet" href="/static/styles.css">
+  <title>Farmer Login | VerdantAI</title>
+  <link rel="stylesheet" href="/static/login.css">
 </head>
 <body>
-  <main class="card">
-    <h1>🌱 VerdantAI</h1>
-    <h2>Farmer Login</h2>
-
-    <form id="login-form">
-      <label for="email">Email address</label>
-      <input id="email" type="email" required>
-
-      <label for="password">Password</label>
-      <input id="password" type="password" required>
-
-      <button type="submit">Login</button>
-    </form>
-
-    <p>New farmer? <a href="/static/register.html">Register</a></p>
-    <p><a href="/">Back to website overview</a></p>
+  <header><a href="/">🌱 VerdantAI</a></header>
+  <main class="login-panel">
+    <p class="kicker">FARMER ACCESS</p>
+    <h1>Farmer login</h1>
+    <p>Visit the farmer dashboard to browse plant diseases and scan a leaf.</p>
+    <section class="notice" aria-label="Account availability">
+      <strong>Guest access is available</strong>
+      <p>Account sign-in is not available yet. You can explore the dashboard without an account.</p>
+    </section>
+    <a class="primary" href="/static/dashboard.html">Continue to farmer dashboard</a>
+    <a class="back" href="/">Back to website</a>
   </main>
 </body>
 </html>

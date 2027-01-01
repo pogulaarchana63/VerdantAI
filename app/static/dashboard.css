@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; color: #193b2b; background: #f2f7f0; }
+a { color: #176b43; }
+.dash-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; padding: 20px 6%; background: white; border-bottom: 1px solid #d8e5d8; }
+.dash-brand { font-size: 24px; font-weight: bold; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 18px; }
+nav a { text-decoration: none; }
+nav a[aria-current] { font-weight: bold; text-decoration: underline; }
+.dash-main { width: min(1100px, 92%); margin: 30px auto 60px; }
+.dash-hero { background: #174b32; color: white; padding: clamp(24px, 5vw, 48px); border-radius: 20px; }
+.kicker { color: #b8e6b8; font-size: 12px; font-weight: bold; letter-spacing: 2px; }
+h1 { font-size: clamp(32px, 5vw, 52px); margin: 12px 0; }
+.dash-hero p { max-width: 660px; line-height: 1.6; }
+.action { display: inline-block; background: #e4f4d7; color: #174b32; padding: 12px 18px; border-radius: 9px; font-weight: bold; text-decoration: none; }
+.browse { margin-top: 34px; }
+.filters { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+label { display: block; font-weight: bold; margin-bottom: 8px; }
+input, select { width: 100%; padding: 12px; border: 1px solid #bdcfbf; border-radius: 9px; font: inherit; background: white; color: inherit; }
+.disease-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr)); gap: 16px; }
+.disease-card { background: white; border: 1px solid #dce9dc; border-radius: 15px; padding: 20px; }
+.crop { color: #176b43; font-size: 13px; font-weight: bold; }
+.disease-card h3 { margin: 9px 0; font-size: 20px; }
+.disease-card p, .note { line-height: 1.5; color: #526959; }
+#library-status { color: #526959; }
+@media (max-width: 600px) { .filters { grid-template-columns: 1fr; } }

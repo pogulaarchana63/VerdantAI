@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farmer Dashboard | VerdantAI</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <script src="/static/dashboard.js" defer></script>
+</head>
+<body>
+  <header class="dash-header">
+    <a class="dash-brand" href="/">🌱 VerdantAI</a>
+    <nav aria-label="Main navigation">
+      <a aria-current="page" href="/static/dashboard.html">Dashboard</a>
+      <a href="/#scanner">Plant scanner</a>
+      <a href="/#assistant">AI assistant</a>
+      <a href="/static/login.html">Farmer login</a>
+    </nav>
+  </header>
+  <main class="dash-main">
+    <section class="dash-hero">
+      <p class="kicker">FARMER DASHBOARD</p>
+      <h1>Explore plant diseases</h1>
+      <p>Browse conditions supported by the plant scanner, or upload a leaf photo for a possible match.</p>
+      <a class="action" href="/#scanner">Scan a plant</a>
+    </section>
+    <section aria-labelledby="browse-title" class="browse">
+      <h2 id="browse-title">Disease library</h2>
+      <div class="filters">
+        <div><label for="disease-search">Search crops or diseases</label>
+          <input id="disease-search" type="search" placeholder="Try tomato or blight"></div>
+        <div><label for="crop-filter">Crop</label>
+          <select id="crop-filter"><option value="">All crops</option></select></div>
+      </div>
+      <p id="library-status" role="status">Loading disease library…</p>
+      <div id="disease-grid" class="disease-grid"></div>
+    </section>
+    <p class="note">These are model categories. A photo alone cannot confirm a disease. Consult a local agricultural specialist for confirmation.</p>
+  </main>
+</body>
+</html>
