@@ -165,5 +165,15 @@
   "Could not load the disease library. Please refresh the page.": ["रोग पुस्तकालय लोड नहीं हुआ। पेज फिर से खोलें।", "వ్యాధుల గ్రంథాలయం లోడ్ కాలేదు. పేజీని మళ్లీ తెరవండి."],
   "Analyzing plant image…": ["पौधे की तस्वीर का विश्लेषण हो रहा है…", "మొక్క చిత్రాన్ని విశ్లేషిస్తున్నాం…"],
   "Thinking…": ["सोच रहा है…", "ఆలోచిస్తోంది…"],
-  "Predictions are possible matches. Consult an agricultural specialist for confirmation.": ["ये संभावित पहचान हैं। पुष्टि के लिए कृषि विशेषज्ञ से सलाह लें।", "ఇవి సంభావ్య గుర్తింపులు. నిర్ధారణ కోసం వ్యవసాయ నిపుణుడిని సంప్రదించండి."]
+  "Predictions are possible matches. Consult an agricultural specialist for confirmation.": ["ये संभावित पहचान हैं। पुष्टि के लिए कृषि विशेषज्ञ से सलाह लें।", "ఇవి సంభావ్య గుర్తింపులు. నిర్ధారణ కోసం వ్యవసాయ నిపుణుడిని సంప్రదించండి."],
+  "🎤 Speak question": ["🎤 बोलकर पूछें", "🎤 మాట్లాడి అడగండి"],
+  "Stop listening": ["सुनना बंद करें", "వినడం ఆపండి"],
+  "Read answers aloud automatically": ["उत्तर अपने आप बोलकर सुनाएँ", "సమాధానాలను స్వయంగా చదివి వినిపించండి"],
+  "🔊 Read answer": ["🔊 उत्तर सुनें", "🔊 సమాధానం వినండి"],
+  "Stop reading": ["सुनाना बंद करें", "చదవడం ఆపండి"],
+  "Listening…": ["सुन रहा है…", "వింటోంది…"],
+  "Question added. Review it before sending.": ["प्रश्न जोड़ दिया गया है। भेजने से पहले जाँचें।", "ప్రశ్న జోడించబడింది. పంపే ముందు పరిశీలించండి."],
+  "Advanced voice language": ["उन्नत वॉइस भाषा", "అధునాతన వాయిస్ భాష"],
+  "Optional language code for custom languages": ["अन्य भाषाओं के लिए वैकल्पिक भाषा कोड", "ఇతర భాషల కోసం ఐచ్ఛిక భాష కోడ్"],
+  "Voice availability depends on your browser and installed voices. Speech recognition may send audio to your browser provider. You can always type your question.": ["आवाज़ की उपलब्धता ब्राउज़र और इंस्टॉल की गई आवाज़ों पर निर्भर है। वाक् पहचान ऑडियो ब्राउज़र प्रदाता को भेज सकती है। आप प्रश्न लिख भी सकते हैं।", "వాయిస్ లభ్యత బ్రౌజర్, ఇన్‌స్టాల్ చేసిన వాయిస్‌లపై ఆధారపడి ఉంటుంది. వాక్కు గుర్తింపు ఆడియోను బ్రౌజర్ ప్రదాతకు పంపవచ్చు. ప్రశ్నను టైప్ కూడా చేయవచ్చు."]
 }

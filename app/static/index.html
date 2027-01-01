@@ -64,9 +64,24 @@
         <label for="question">Ask about your plant</label>
         <textarea id="question" maxlength="3000" required
           placeholder="Why are my tomato leaves yellow?"></textarea>
+        <div class="voice-controls">
+          <button type="button" id="voice-input">🎤 Speak question</button>
+          <label class="check-label"><input type="checkbox" id="auto-read"> Read answers aloud automatically</label>
+        </div>
+        <p id="voice-status" role="status"></p>
         <button type="submit">Ask VerdantAI</button>
       </form>
       <p id="answer" aria-live="polite"></p>
+      <div class="voice-controls">
+        <button type="button" id="read-answer" disabled>🔊 Read answer</button>
+        <button type="button" id="stop-reading" disabled>Stop reading</button>
+      </div>
+      <p class="voice-note">Voice availability depends on your browser and installed voices. Speech recognition may send audio to your browser provider. You can always type your question.</p>
+      <details class="voice-note">
+        <summary>Advanced voice language</summary>
+        <label for="voice-locale">Optional language code for custom languages</label>
+        <input id="voice-locale" type="text" maxlength="35" placeholder="e.g. sw-KE">
+      </details>
     </section>
 
     <footer>
@@ -78,5 +93,6 @@
   <script src="/static/farm-store.js" defer></script>
   <script src="/static/guidance.js" defer></script>
   <script src="/static/app.js" defer></script>
+  <script src="/static/assistant-voice.js" defer></script>
 </body>
 </html>

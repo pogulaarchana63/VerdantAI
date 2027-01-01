@@ -177,7 +177,7 @@ document.querySelector("#chat-form").addEventListener("submit", async (event) =>
   event.preventDefault();
 
   const answer = document.querySelector("#answer");
-  const button = event.currentTarget.querySelector("button");
+  const button = event.currentTarget.querySelector('button[type="submit"]');
   button.disabled = true;
   answer.textContent = "Thinking…";
 
@@ -195,6 +195,7 @@ document.querySelector("#chat-form").addEventListener("submit", async (event) =>
     if (!response.ok) throw new Error(data.detail || "Assistant unavailable.");
 
     answer.textContent = data.answer;
+    document.dispatchEvent(new CustomEvent("verdant:answer", { detail: data.answer }));
   } catch (error) {
     answer.textContent = error.message;
   } finally {

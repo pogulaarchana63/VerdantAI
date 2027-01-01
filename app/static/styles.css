@@ -147,4 +147,7 @@ footer {
 .guidance-panel h3 { margin: 0 0 8px; }
 .guidance-panel p { font-size: 14px; color: #526959; }
 nav { flex-wrap: wrap; }
+.voice-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.voice-controls .check-label { margin: 12px 0 0; font-weight: normal; }
+.voice-note, #voice-status { color: #526959; font-size: 14px; line-height: 1.5; }
 @media (max-width: 600px) { header { padding: 16px 4%; } .card { padding: 18px; } }
