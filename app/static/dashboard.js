@@ -25,6 +25,11 @@ function render() {
     const description = document.createElement('p');
     description.textContent = item.healthy ? 'Healthy plant category in the model.' : 'Disease or pest category supported by the scanner.';
     card.append(crop, title, description);
+    const details = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = 'View suggested next steps';
+    details.append(summary, window.VerdantGuidance.panel(`${item.rawCrop}___${item.rawCondition}`));
+    card.append(details);
     grid.append(card);
   }
   status.textContent = `${filtered.length} of ${entries.length} categories shown`;
@@ -37,7 +42,7 @@ async function loadLibrary() {
     const labels = await response.json();
     entries = labels.map(label => {
       const [crop, condition] = label.split('___');
-      return { crop: readable(crop), condition: readable(condition || label), healthy: condition === 'healthy' };
+      return { crop: readable(crop), condition: readable(condition || label), healthy: condition === 'healthy', rawCrop: crop, rawCondition: condition || label };
     });
     for (const crop of [...new Set(entries.map(item => item.crop))].sort()) {
       const option = document.createElement('option');

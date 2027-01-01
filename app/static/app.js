@@ -2,6 +2,14 @@ const imageInput = document.querySelector("#image");
 const preview = document.querySelector("#preview");
 let previewUrl;
 
+const farmSelect = document.querySelector('#scan-farm');
+for (const farm of window.VerdantStore.read().farms) {
+  const option = document.createElement('option');
+  option.value = farm.id;
+  option.textContent = `${farm.name} · ${farm.crop}`;
+  farmSelect.append(option);
+}
+
 const cameraStart = document.querySelector("#camera-start");
 const cameraStop = document.querySelector("#camera-stop");
 const cameraCapture = document.querySelector("#camera-capture");
@@ -148,6 +156,15 @@ document.querySelector("#scan-form").addEventListener("submit", async (event) =>
 
       row.textContent = `${label} — ${confidence}%`;
       results.append(row);
+    }
+    const best = data.predictions[0];
+    if (best) {
+      results.append(window.VerdantGuidance.panel(best.label));
+      if (document.querySelector('#save-scan').checked) {
+        const saved = window.VerdantStore.read();
+        saved.scans.push({ id: window.VerdantStore.id(), date: new Date().toISOString(), label: best.label, confidence: best.confidence, farmId: farmSelect.value });
+        status.textContent += window.VerdantStore.write(saved) ? ' Scan saved on this device.' : ' Browser storage was unavailable; scan was not saved.';
+      }
     }
   } catch (error) {
     status.textContent = error.message;

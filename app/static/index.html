@@ -36,10 +36,13 @@
         <p id="camera-status" aria-live="polite"></p>
       </div>
       <form id="scan-form">
+        <label for="scan-farm">Farm record (optional)</label>
+        <select id="scan-farm"><option value="">No farm selected</option></select>
         <label for="image">Choose a plant image</label>
         <input id="image" type="file"
           accept="image/jpeg,image/png,image/webp" required>
         <img id="preview" alt="Plant image preview" hidden>
+        <label class="check-label"><input id="save-scan" type="checkbox"> Save this scan on this device for analytics</label>
         <button type="submit">Analyze Plant</button>
       </form>
       <p id="scan-status" aria-live="polite"></p>
@@ -69,6 +72,8 @@
     </footer>
   </main>
 
+  <script src="/static/farm-store.js" defer></script>
+  <script src="/static/guidance.js" defer></script>
   <script src="/static/app.js" defer></script>
 </body>
 </html>

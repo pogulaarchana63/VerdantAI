@@ -5,13 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Farmer Dashboard | VerdantAI</title>
   <link rel="stylesheet" href="/static/dashboard.css">
+  <script src="/static/farm-store.js" defer></script>
+  <script src="/static/guidance.js" defer></script>
   <script src="/static/dashboard.js" defer></script>
+  <script src="/static/farm-dashboard.js" defer></script>
 </head>
 <body>
   <header class="dash-header">
     <a class="dash-brand" href="/">🌱 VerdantAI</a>
     <nav aria-label="Main navigation">
       <a aria-current="page" href="/static/dashboard.html">Dashboard</a>
+      <a href="#farms">My farms</a>
+      <a href="#weather">Weather</a>
+      <a href="#analytics">Analytics</a>
       <a href="/#scanner">Plant scanner</a>
       <a href="/#assistant">AI assistant</a>
       <a href="/static/login.html">Farmer login</a>
@@ -20,9 +26,44 @@
   <main class="dash-main">
     <section class="dash-hero">
       <p class="kicker">FARMER DASHBOARD</p>
-      <h1>Explore plant diseases</h1>
-      <p>Browse conditions supported by the plant scanner, or upload a leaf photo for a possible match.</p>
+      <h1>Your crop health workspace</h1>
+      <p>Explore diseases, keep farm records and review your scans on this device.</p>
       <a class="action" href="/#scanner">Scan a plant</a>
+    </section>
+    <section id="farms" class="browse" aria-labelledby="farms-title">
+      <h2 id="farms-title">My farms</h2>
+      <p>Farm records are saved in this browser on this device.</p>
+      <form id="farm-form" class="tool-card">
+        <div class="filters">
+          <div><label for="farm-name">Farm name</label><input id="farm-name" maxlength="80" required placeholder="e.g. North field"></div>
+          <div><label for="farm-crop">Crop</label><select id="farm-crop" required><option value="">Select crop</option></select></div>
+          <div><label for="plant-date">Planting date</label><input id="plant-date" type="date" required></div>
+          <div><label for="growth-stage">Growth stage</label><select id="growth-stage"><option>Seedling</option><option>Vegetative</option><option>Flowering</option><option>Fruiting</option><option>Harvest</option></select></div>
+        </div>
+        <button type="submit">Add farm record</button>
+      </form>
+      <p id="farm-status" role="status"></p>
+      <div id="farm-list" class="disease-grid"></div>
+    </section>
+    <section id="weather" class="browse" aria-labelledby="weather-title">
+      <h2 id="weather-title">Weather and field alerts</h2>
+      <form id="weather-form" class="tool-card">
+        <label for="city">Town or city</label>
+        <input id="city" required minlength="2" maxlength="100" placeholder="e.g. Hyderabad">
+        <button type="submit">Find location</button>
+        <label for="weather-location">Choose a matching location</label>
+        <select id="weather-location" disabled><option value="">Search first</option></select>
+      </form>
+      <div id="weather-result" role="status"></div>
+      <p class="note">Weather data from <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Wet weather notes are general reminders, not verified disease forecasts.</p>
+    </section>
+    <section id="analytics" class="browse" aria-labelledby="analytics-title">
+      <h2 id="analytics-title">Crop health analytics</h2>
+      <div id="analytics-summary" class="disease-grid"></div>
+      <div class="tool-card"><h3>Weekly scans</h3><div id="weekly-chart"></div></div>
+      <div class="tool-card"><h3>Crop reports</h3><div id="crop-reports"></div></div>
+      <div class="tool-card"><h3>Scan history and treatment follow up</h3><div id="scan-history"></div></div>
+      <p id="history-status" role="status"></p>
     </section>
     <section aria-labelledby="browse-title" class="browse">
       <h2 id="browse-title">Disease library</h2>

@@ -140,3 +140,11 @@ footer {
   line-height: 1.5;
   padding-bottom: 24px;
 }
+
+.check-label { display: flex; align-items: center; gap: 10px; font-weight: normal; }
+.check-label input { width: auto; }
+.guidance-panel { margin-top: 16px; padding: 16px; background: #edf6ed; border-radius: 12px; line-height: 1.5; }
+.guidance-panel h3 { margin: 0 0 8px; }
+.guidance-panel p { font-size: 14px; color: #526959; }
+nav { flex-wrap: wrap; }
+@media (max-width: 600px) { header { padding: 16px 4%; } .card { padding: 18px; } }
