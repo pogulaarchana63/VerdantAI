@@ -2,21 +2,16 @@ const imageInput = document.querySelector("#image");
 const preview = document.querySelector("#preview");
 let previewUrl;
 
-// Prefill an editable question from a category in the reference library.
+// Prefill an editable question when arriving from the reference library.
 const referenceParams = new URLSearchParams(window.location.search);
 if (referenceParams.has('referenceCrop') && referenceParams.has('referenceCondition')) {
-  const crop = referenceParams.get('referenceCrop');
-  const condition = referenceParams.get('referenceCondition');
-  fetch('/api/crop-reference?' + new URLSearchParams({ crop, query: condition }))
-    .then(response => response.ok ? response.json() : null)
-    .then(data => {
-      const match = data?.records?.find(item => item.crop === crop && item.category === condition);
-      const question = document.querySelector('#question');
-      if (match && !question.value) {
-        question.value = 'What should I know about ' + match.category + ' in ' + match.crop
-          + '? What symptoms should I check and when should I consult a local agricultural expert?';
-      }
-    }).catch(() => {});
+  const crop = referenceParams.get('referenceCrop').trim().slice(0, 80);
+  const condition = referenceParams.get('referenceCondition').trim().slice(0, 100);
+  const question = document.querySelector('#question');
+  if (crop && condition && question && !question.value) {
+    question.value = 'What should I know about ' + condition + ' in ' + crop
+      + '? What symptoms should I check and when should I consult a local agricultural expert?';
+  }
 }
 
 const farmSelect = document.querySelector('#scan-farm');

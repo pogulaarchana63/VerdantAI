@@ -28,7 +28,11 @@
       link.textContent = 'Ask assistant about this condition';
       const params = new URLSearchParams({ referenceCrop: item.crop, referenceCondition: item.category });
       link.href = '/?' + params.toString() + '#assistant';
-      card.append(image, heading, count, link);
+      const imageLink = document.createElement('a');
+      imageLink.href = link.href;
+      imageLink.setAttribute('aria-label', link.textContent + ': ' + heading.textContent);
+      imageLink.append(image);
+      card.append(imageLink, heading, count, link);
       grid.append(card);
     }
   }
