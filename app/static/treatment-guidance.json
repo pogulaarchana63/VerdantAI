@@ -1,0 +1,65 @@
+[
+  {
+    "crop": "Tomato",
+    "conditions": ["Early blight"],
+    "type": "Fungicide option to discuss",
+    "option": "Azoxystrobin 18.2% + difenoconazole 11.4% SC",
+    "note": "An Indian package label lists tomato early blight. Confirm the diagnosis and current local label before considering treatment.",
+    "source": "https://ppqs.gov.in/sites/default/files/azoxystrobin_18.2_difenoconazole_11.4_sc93fsyngenta_india_limited_1-merged.pdf",
+    "sourceName": "Indian pesticide package label"
+  },
+  {
+    "crop": "Tomato",
+    "conditions": ["Late blight"],
+    "type": "Fungicide option to discuss",
+    "option": "Mandipropamid 23.4% SC",
+    "note": "An Indian package label lists tomato late blight. Seek prompt local confirmation because similar symptoms can have other causes.",
+    "source": "https://ppqs.gov.in/sites/default/files/mandipropamid_23.4_sc93fsyngenta_india_limited_1.pdf",
+    "sourceName": "Indian pesticide package label"
+  },
+  {
+    "crop": "Potato",
+    "conditions": ["Late blight"],
+    "type": "Fungicide option to discuss",
+    "option": "Mandipropamid 23.4% SC",
+    "note": "An Indian package label lists potato late blight. Confirm the disease and current local label with an agricultural specialist.",
+    "source": "https://ppqs.gov.in/sites/default/files/mandipropamid_23.4_sc93fsyngenta_india_limited_1.pdf",
+    "sourceName": "Indian pesticide package label"
+  },
+  {
+    "crop": "Rice",
+    "conditions": ["Brown spot"],
+    "type": "Fungicide option to discuss",
+    "option": "Azoxystrobin 16.7% + tricyclazole 33.3% SC",
+    "note": "An Indian package label lists brown spot in rice. Also assess crop nutrition and water stress with a local specialist.",
+    "source": "https://ppqs.gov.in/sites/default/files/azoxystrobin_16.7_tricyclazole_33.3_sc93fcrystal_crop_protection_ltd_1-merged.pdf",
+    "sourceName": "Indian pesticide package label"
+  },
+  {
+    "crop": "Wheat",
+    "conditions": ["Stripe rust", "Yellow rust"],
+    "type": "Fungicide option to discuss",
+    "option": "Propiconazole 25% EC",
+    "note": "The Indian yellow-rust IPM package lists this option for need-based use. Confirm current registration and local advice before use.",
+    "source": "https://ppqs.gov.in/sites/default/files/pop_for_management_of_yellow_rust_of_wheat.pdf",
+    "sourceName": "Indian yellow rust IPM guidance"
+  },
+  {
+    "crop": "Sugarcane",
+    "conditions": ["Red rot"],
+    "type": "Preventive management",
+    "option": "Use locally recommended resistant varieties and healthy planting material.",
+    "note": "Ask a specialist about field hygiene and water management. Avoid assuming a spray will cure infected cane.",
+    "source": "https://agritech.tnau.ac.in/expert_system/sugar/faq.html",
+    "sourceName": "TNAU sugarcane guidance"
+  },
+  {
+    "crop": "Cotton",
+    "conditions": ["Aphids", "Aphids edited"],
+    "type": "Integrated pest management",
+    "option": "Monitor aphids and natural enemies before considering insecticide treatment.",
+    "note": "TNAU recommends need-based management. Ask a local specialist whether the infestation warrants a currently approved product.",
+    "source": "https://agritech.tnau.ac.in/crop_protection/crop_prot_crop_insectpest%20_cotton.html",
+    "sourceName": "TNAU cotton pest guidance"
+  }
+]

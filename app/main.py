@@ -2,6 +2,7 @@ from pathlib import Path
 import io
 import json
 import logging
+import re
 from functools import lru_cache
 
 import numpy as np
@@ -32,6 +33,7 @@ APP_DIR = Path(__file__).resolve().parent
 STATIC_DIR = APP_DIR / "static"
 UI_PHRASES = json.loads((STATIC_DIR / "languages.json").read_text(encoding="utf-8"))
 CROP_REFERENCE = json.loads((STATIC_DIR / "crop-reference.json").read_text(encoding="utf-8"))
+TREATMENTS = json.loads((STATIC_DIR / "treatment-guidance.json").read_text(encoding="utf-8"))
 MODEL_DIR = APP_DIR.parent / "models"
 
 MODEL_PATH = MODEL_DIR / "plant_model.keras"
@@ -77,6 +79,15 @@ def valid_language(value):
     return isinstance(value, str) and 1 <= len(value) <= 48 and all(
         character.isalpha() or character in " -()" for character in value
     )
+
+
+def treatment_matches(question):
+    normalized = re.sub(r"[^a-z0-9]+", " ", question.casefold()).strip()
+    def contains(term):
+        term = re.sub(r"[^a-z0-9]+", " ", term.casefold()).strip()
+        return bool(term) and (" " + term + " ") in (" " + normalized + " ")
+    return [item for item in TREATMENTS if contains(item["crop"])
+            and any(contains(condition) for condition in item["conditions"])]
 
 
 @lru_cache(maxsize=32)
@@ -161,6 +172,7 @@ def assistant(payload: dict):
 
     requested = payload.get("language", "en")
     language = languages.get(requested, requested if valid_language(requested) else "English") if isinstance(requested, str) else "English"
+    matches = treatment_matches(question)
 
     try:
         response = llm_client.chat.completions.create(
@@ -174,7 +186,12 @@ def assistant(payload: dict):
                         "Give simple, practical agricultural guidance. "
                         "Explain possible causes and ask about symptoms. "
                         "Avoid claiming a disease is confirmed. "
-                        "Recommend a local agricultural expert when needed."
+                        "Recommend a local agricultural expert when needed. "
+                        "Only name pesticide products or active ingredients if present in the supplied "
+                        "crop-specific reference. Never invent dosages or application schedules. "
+                        "If no reference matches, recommend local confirmation and nonchemical monitoring. "
+                        "Explain that current crop labels, protective equipment and waiting periods must be checked. "
+                        "Reference data: " + json.dumps(matches, ensure_ascii=False)
                     ),
                 },
                 {
@@ -184,7 +201,8 @@ def assistant(payload: dict):
             ],
         )
 
-        return {"answer": response.choices[0].message.content}
+        return {"answer": response.choices[0].message.content,
+                "references": [{"name": item["sourceName"], "url": item["source"]} for item in matches]}
 
     except Exception as error:
         code = getattr(error, "code", None)

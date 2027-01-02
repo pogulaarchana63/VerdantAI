@@ -33,6 +33,13 @@
       imageLink.setAttribute('aria-label', link.textContent + ': ' + heading.textContent);
       imageLink.append(image);
       card.append(imageLink, heading, count, link);
+      if (item.category.toLowerCase() !== 'healthy') {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = 'View treatment options';
+        details.append(summary, window.VerdantGuidance.treatment(item.crop, item.category));
+        card.append(details);
+      }
       grid.append(card);
     }
   }
