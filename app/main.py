@@ -31,6 +31,7 @@ llm_client = OpenAI(
 APP_DIR = Path(__file__).resolve().parent
 STATIC_DIR = APP_DIR / "static"
 UI_PHRASES = json.loads((STATIC_DIR / "languages.json").read_text(encoding="utf-8"))
+CROP_REFERENCE = json.loads((STATIC_DIR / "crop-reference.json").read_text(encoding="utf-8"))
 MODEL_DIR = APP_DIR.parent / "models"
 
 MODEL_PATH = MODEL_DIR / "plant_model.keras"
@@ -58,6 +59,18 @@ def home():
 @app.get("/api/health")
 def health():
     return {"status": "ok", "classes": len(labels)}
+
+
+@app.get("/api/crop-reference")
+def crop_reference(crop: str = "", query: str = ""):
+    crop_filter = crop.strip().casefold()
+    search = query.strip().casefold()
+    records = [
+        record for record in CROP_REFERENCE["records"]
+        if (not crop_filter or record["crop"].casefold() == crop_filter)
+        and (not search or search in (record["crop"] + " " + record["category"]).casefold())
+    ]
+    return {"source": CROP_REFERENCE["source"], "note": CROP_REFERENCE["note"], "records": records}
 
 
 def valid_language(value):

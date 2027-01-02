@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crop Reference Images | VerdantAI</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <link rel="stylesheet" href="/static/language.css">
+  <link rel="stylesheet" href="/static/crop-reference.css">
+  <script src="/static/language.js" defer></script>
+  <script src="/static/crop-reference.js" defer></script>
+</head>
+<body>
+  <header class="dash-header">
+    <a class="dash-brand" href="/">🌱 VerdantAI</a>
+    <nav aria-label="Main navigation">
+      <a href="/static/dashboard.html">Farmer dashboard</a>
+      <a href="/static/indian-cultivation.html">Indian crop library</a>
+      <a aria-current="page" href="/static/crop-reference.html">Crop reference images</a>
+      <a href="/#scanner">Plant scanner</a>
+      <a href="/#assistant">AI assistant</a>
+    </nav>
+  </header>
+  <main class="dash-main">
+    <section class="dash-hero">
+      <p class="kicker">CROP REFERENCE LIBRARY</p>
+      <h1>Crop reference images</h1>
+      <p>Browse example images and labels from the supplied crop dataset.</p>
+    </section>
+    <section class="browse">
+      <h2>Find a crop or condition</h2>
+      <div class="tool-card filters">
+        <div><label for="ref-crop">Crop</label><select id="ref-crop"><option value="">All crops</option></select></div>
+        <div><label for="ref-query">Search</label><input id="ref-query" type="search" placeholder="Try rice or brown spot"></div>
+      </div>
+      <p id="ref-status" role="status">Loading reference images…</p>
+      <div id="ref-grid" class="disease-grid"></div>
+    </section>
+    <p class="note">Labels come from dataset folders and have not been independently verified. These examples are for reference. The scanner model has not been retrained on this dataset. Consult an agricultural specialist to confirm a condition.</p>
+  </main>
+</body>
+</html>

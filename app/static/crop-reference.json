@@ -1,0 +1,174 @@
+{
+  "source": "User-provided Crop Dataset",
+  "note": "Folder labels are supplied with the dataset and have not been independently verified.",
+  "records": [
+    {
+      "id": "coffee-healthy",
+      "crop": "coffee",
+      "category": "Healthy",
+      "imageCount": 110,
+      "image": "/static/crop-reference-images/coffee-healthy.jpg"
+    },
+    {
+      "id": "coffee-miner",
+      "crop": "coffee",
+      "category": "miner",
+      "imageCount": 257,
+      "image": "/static/crop-reference-images/coffee-miner.jpg"
+    },
+    {
+      "id": "coffee-rust",
+      "crop": "coffee",
+      "category": "rust",
+      "imageCount": 285,
+      "image": "/static/crop-reference-images/coffee-rust.jpg"
+    },
+    {
+      "id": "cotton-aphids-edited",
+      "crop": "cotton",
+      "category": "Aphids edited",
+      "imageCount": 39,
+      "image": "/static/crop-reference-images/cotton-aphids-edited.jpg"
+    },
+    {
+      "id": "cotton-army-worm-edited",
+      "crop": "cotton",
+      "category": "Army worm edited",
+      "imageCount": 40,
+      "image": "/static/crop-reference-images/cotton-army-worm-edited.jpg"
+    },
+    {
+      "id": "cotton-bacterial-blight-edited",
+      "crop": "cotton",
+      "category": "Bacterial Blight edited",
+      "imageCount": 40,
+      "image": "/static/crop-reference-images/cotton-bacterial-blight-edited.jpg"
+    },
+    {
+      "id": "cotton-healthy",
+      "crop": "cotton",
+      "category": "Healthy",
+      "imageCount": 39,
+      "image": "/static/crop-reference-images/cotton-healthy.jpg"
+    },
+    {
+      "id": "cotton-powdery-mildew-edited",
+      "crop": "cotton",
+      "category": "Powdery Mildew Edited",
+      "imageCount": 38,
+      "image": "/static/crop-reference-images/cotton-powdery-mildew-edited.jpg"
+    },
+    {
+      "id": "cotton-target-spot-edited",
+      "crop": "cotton",
+      "category": "Target spot edited",
+      "imageCount": 41,
+      "image": "/static/crop-reference-images/cotton-target-spot-edited.jpg"
+    },
+    {
+      "id": "jute-cescospora-leaf-spot",
+      "crop": "jute",
+      "category": "Cescospora Leaf Spot",
+      "imageCount": 309,
+      "image": "/static/crop-reference-images/jute-cescospora-leaf-spot.jpg"
+    },
+    {
+      "id": "jute-golden-mosaic",
+      "crop": "jute",
+      "category": "Golden Mosaic",
+      "imageCount": 347,
+      "image": "/static/crop-reference-images/jute-golden-mosaic.jpg"
+    },
+    {
+      "id": "jute-healthy",
+      "crop": "jute",
+      "category": "Healthy",
+      "imageCount": 264,
+      "image": "/static/crop-reference-images/jute-healthy.jpg"
+    },
+    {
+      "id": "rice-bacterial-leaf-blight",
+      "crop": "rice",
+      "category": "Bacterial leaf blight",
+      "imageCount": 40,
+      "image": "/static/crop-reference-images/rice-bacterial-leaf-blight.jpg"
+    },
+    {
+      "id": "rice-brown-spot",
+      "crop": "rice",
+      "category": "Brown spot",
+      "imageCount": 40,
+      "image": "/static/crop-reference-images/rice-brown-spot.jpg"
+    },
+    {
+      "id": "rice-healthy",
+      "crop": "rice",
+      "category": "Healthy",
+      "imageCount": 1191,
+      "image": "/static/crop-reference-images/rice-healthy.jpg"
+    },
+    {
+      "id": "rice-leaf-smut",
+      "crop": "rice",
+      "category": "Leaf smut",
+      "imageCount": 40,
+      "image": "/static/crop-reference-images/rice-leaf-smut.jpg"
+    },
+    {
+      "id": "sugarcane-healthy",
+      "crop": "sugarcane",
+      "category": "Healthy",
+      "imageCount": 522,
+      "image": "/static/crop-reference-images/sugarcane-healthy.jpg"
+    },
+    {
+      "id": "sugarcane-mosaic",
+      "crop": "sugarcane",
+      "category": "Mosaic",
+      "imageCount": 462,
+      "image": "/static/crop-reference-images/sugarcane-mosaic.jpg"
+    },
+    {
+      "id": "sugarcane-redrot",
+      "crop": "sugarcane",
+      "category": "RedRot",
+      "imageCount": 518,
+      "image": "/static/crop-reference-images/sugarcane-redrot.jpg"
+    },
+    {
+      "id": "sugarcane-rust",
+      "crop": "sugarcane",
+      "category": "Rust",
+      "imageCount": 514,
+      "image": "/static/crop-reference-images/sugarcane-rust.jpg"
+    },
+    {
+      "id": "sugarcane-yellow",
+      "crop": "sugarcane",
+      "category": "Yellow",
+      "imageCount": 505,
+      "image": "/static/crop-reference-images/sugarcane-yellow.jpg"
+    },
+    {
+      "id": "wheat-healthy",
+      "crop": "wheat",
+      "category": "Healthy",
+      "imageCount": 102,
+      "image": "/static/crop-reference-images/wheat-healthy.jpg"
+    },
+    {
+      "id": "wheat-septoria",
+      "crop": "wheat",
+      "category": "septoria",
+      "imageCount": 97,
+      "image": "/static/crop-reference-images/wheat-septoria.jpg"
+    },
+    {
+      "id": "wheat-stripe-rust",
+      "crop": "wheat",
+      "category": "stripe_rust",
+      "imageCount": 208,
+      "image": "/static/crop-reference-images/wheat-stripe-rust.jpg"
+    }
+  ]
+}

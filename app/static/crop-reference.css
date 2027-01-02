@@ -1,0 +1,2 @@
+.reference-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: #edf6ed; }
+.reference-link { display: inline-block; margin-top: 8px; font-weight: bold; }
